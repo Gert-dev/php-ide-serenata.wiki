@@ -25,3 +25,5 @@ return 0;
 // longer needs to autoload 'Test' and can fetch information about it.
 require_once 'main.php';
 ```
+
+Note that there is also the class map, which is also generated and managed by Composer. This class map is only used for class autocompletion (e.g. after the `new` keyword and when writing use statements). If this file is missing or contains an empty array, this feature will not be available (but member autocompletion and everything else should still work).
