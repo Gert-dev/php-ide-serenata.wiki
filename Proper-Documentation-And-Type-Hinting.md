@@ -98,7 +98,7 @@ $fooService = $serviceLocator->get('foo');
 
 In applications where a service locator or container is present, you are likely constantly fetching services from it using a specific service name. Having to write or copy over the override annotation every time quickly becomes cumbersome. Placing these in a meta file centralizes the override in one location.
 
-Meta files [are supported by PhpStorm](https://confluence.jetbrains.com/display/PhpStorm/PhpStorm+Advanced+Metadata). Unfortunately, in the analyzer, *these are currently not supported*, but [they may be at some point in the future](https://github.com/Gert-dev/php-integrator-base/issues/194).
+Meta files [are supported by PhpStorm](https://confluence.jetbrains.com/display/PhpStorm/PhpStorm+Advanced+Metadata). Unfortunately, in the analyzer, **these are currently not supported**, but [they may be at some point in the future](https://github.com/Gert-dev/php-integrator-base/issues/194).
 
 ## Local Rules
 Your code is also analyzed when deducing types. For example, if you're writing:
