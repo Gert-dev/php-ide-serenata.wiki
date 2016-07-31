@@ -109,7 +109,7 @@ if ($foo instanceof Foo) {
 }
 ```
 
-Here the analyzer will recognize the type of $foo as being `Foo`.
+Here the analyzer will recognize the type of `$foo` as being `Foo`.
 
 ## Analysis Order
 What happens when all of these are specified at the same time? All items are processed and examined, but they have different priority levels. From most important to least important:
