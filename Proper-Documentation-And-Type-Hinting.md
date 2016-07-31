@@ -43,7 +43,19 @@ function foo($bar)
 $someIterator = foo($someBar);
 ```
 
-This code will have the exact same result as using type hinting (at least for the analyzer).
+This code will have the exact same result as using type hinting (at least for the analyzer). This will also work for properties, which at the time of writing still lack type hinting:
+
+```php
+/**
+ * @var Foo
+ */
+protected $foo;
+
+public function bar()
+{
+    // $this->foo is of type 'Foo'.
+}
+```
 
 Unfortunately, there currently is no standard for writing docblocks in PHP. There are only a couple of implementations and a draft specification from PHP-FIG. php-integrator follows a combination of [PSR-5](https://github.com/php-fig/fig-standards/pull/169) and [phpDocumentor](https://phpdoc.org/). To be more precise, the latter is almost entirely supported, but some items that are deprecated or changed (for the better) by PSR-5 follow the former.
 
@@ -74,12 +86,39 @@ Note that the syntax for these annotations is exactly the same as the syntax for
 
 Here, php-integrator also has basic support for the reverse syntax `/** @var $someIterator Iterator */` used by some IDE's, but it is discouraged as it is inconsistent with the original docblock syntax and mixing different styles prevents other developers from using the tools they like.
 
+## Meta Files
+Meta files are special files that allow you to add extra type hinting rules, much like the type override annotations. The difference here is that they apply on a global scale (or rather: to all files in the folder they are in as well as in subfolders).
+
+As you may have already deduced, these are especially useful for repetitive tasks. Take our original service locator example:
+
+```php
+/** @var FooService $fooService */
+$fooService = $serviceLocator->get('foo');
+```
+
+In applications where a service locator or container is present, you are likely constantly fetching services from it using a specific service name. Having to write or copy over the override annotation every time quickly becomes cumbersome. Placing these in a meta file centralizes the override in one location.
+
+Meta files [are supported by PhpStorm](https://confluence.jetbrains.com/display/PhpStorm/PhpStorm+Advanced+Metadata). Unfortunately, in the analyzer, *these are currently not supported*, but [they may be at some point in the future](https://github.com/Gert-dev/php-integrator-base/issues/194).
+
+## Local Rules
+Your code is also analyzed when deducing types. For example, if you're writing:
+
+```php
+if ($foo instanceof Foo) {
+    // $foo is now a Foo.
+}
+```
+
+Here the analyzer will recognize the type of $foo as being `Foo`.
+
 ## Analysis Order
 What happens when all of these are specified at the same time? All items are processed and examined, but they have different priority levels. From most important to least important:
 
 1. Type override annotations (local)
-2. Docblock parameters
-3. Type hints from parameters
+2. (Meta files)
+3. Local rules
+4. Docblock parameters
+5. Type hints from parameters
 
 The reason that doblock parameters take precedence over type hints is because they can be more specific. A good example is an array of `DateTime` objects:
 
