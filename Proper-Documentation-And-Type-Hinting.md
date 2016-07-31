@@ -82,7 +82,7 @@ $fooService = $serviceLocator->get('foo');
 
 Here, the `get` method from the service locator will usually return something like an `object` or `mixed` type. This is because the return type depends on the service it is fetching. In such a situation, you can tell the analyzer to ignore the return type and use the specified one instead.
 
-Note that the syntax for these annotations is exactly the same as the syntax for the `@var` tag used for property docblocks. This is the same syntax used by IDE's such as PHPStorm and is consistent with docblocks. 
+Note that the syntax for these annotations is exactly the same as the syntax for the `@var` tag used for property docblocks. This is the same syntax used by IDE's such as PhpStorm and is consistent with docblocks. 
 
 Here, php-integrator also has basic support for the reverse syntax `/** @var $someIterator Iterator */` used by some IDE's, but it is discouraged as it is inconsistent with the original docblock syntax and mixing different styles prevents other developers from using the tools they like.
 
