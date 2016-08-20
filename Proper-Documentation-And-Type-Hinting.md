@@ -1,4 +1,3 @@
-# Proper Documentation And Type Hinting
 As PHP is a dynamically typed language, it might not always be possible to know the type of an element during static analysis. For example:
 
 ```php
