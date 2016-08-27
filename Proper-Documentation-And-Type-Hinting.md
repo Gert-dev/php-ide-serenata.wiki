@@ -7,7 +7,7 @@ function foo($bar)
 }
 ```
 
-What type does `$bar` have? This may be obvious to the programmer writing the software as he may ensure that he never passes anything but an instance of, say, the `Bar` class. For the analyzer, however, the incoming variable could be of any type. Because of this, there will be no way to provide the programmer with code assistance, such as autocompletion. Writing type hints and proper documentation helps you, even during development, by letting static analysis and, as a result, code assistance kick in. As a side benefit, it is useful for colleagues as well as your maintaining self (possibly at a much later date).
+What type does `$bar` have? This may be obvious to the programmer writing the software as he may ensure that he never passes anything but an instance of, say, the `Bar` class. For the analyzer, however, the incoming variable could be of any type. Because of this, there will be no way to provide the programmer with code assistance, such as autocompletion. Writing type hints and proper documentation helps you, even during development, by letting static analysis and, as a result, code assistance, kick in. As a side benefit, it is useful for colleagues as well as your maintaining self (possibly at a much later date).
 
 ## Type Hinting
 Type hinting is the simplest way of indicating the type of elements:
@@ -72,7 +72,7 @@ function foo($bar)
 $someIterator = foo($someBar);
 ```
 
-The example posted above, however, *is not a very good example*. Type override annotations are aggressive and should only be used in situations where it is impossible for the analyzer to determine the correct type or to override the default detection. A concrete example:
+The example posted above, however, is **not** a very good example. Type override annotations are aggressive and should only be used in situations where it is impossible for the analyzer to determine the correct type or to override the default detection. A concrete example:
 
 ```php 
 /** @var FooService $fooService */
@@ -119,7 +119,7 @@ What happens when all of these are specified at the same time? All items are pro
 4. Docblock parameters
 5. Type hints from parameters
 
-The reason that doblock parameters take precedence over type hints is because they can be more specific. A good example is an array of `DateTime` objects:
+The reason that docblock parameters take precedence over type hints is because they can be more specific. A good example is an array of `DateTime` objects:
 
 ```php
 /**
