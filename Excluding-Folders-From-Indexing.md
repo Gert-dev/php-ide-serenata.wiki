@@ -8,7 +8,7 @@ Simply use the full path to the folder or file.
 * `/home/user/project/folder/file.php`.
 
 ## Relative Paths
-These are relative to the project path. As there can be multiple paths, they must be prefixed with a number to indicate which path to use. The number corresponds to the index into the `paths` array in your project configuration.
+These are relative to the project path. As there can be multiple project paths, they must be prefixed with a number to indicate which path to use. The number corresponds to the index into the `paths` array in your project configuration.
 * `{0}/tests`
 * `{1}/var/cache`
 
