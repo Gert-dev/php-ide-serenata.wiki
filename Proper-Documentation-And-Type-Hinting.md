@@ -1,1 +1,1 @@
-See also [the core's wiki](https://github.com/php-integrator/core/wiki/Proper-Documentation-And-Type-Hinting).
+See also [the core's wiki](https://github.com/php-integrator/core/wiki/).
