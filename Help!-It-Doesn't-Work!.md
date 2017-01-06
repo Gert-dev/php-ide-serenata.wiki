@@ -12,4 +12,4 @@ There seem to be a few misconceptions about this as well. _You don't actually re
 ## "Updating to latest sha failed"
 Check if you have an Atom package called `php-integrator-core` installed. If you do, uninstall it and _do not install it again_. It was used in base releases 2.0.x to prevent users from having to install the core manually.
 
-The php-integrator-core package was a hack to install a GitHub project as an Atom package to alleviate manual user intervention. It is now obsolete as the core is downloaded to a subfolder of the base package via Composer.
+The php-integrator-core package was a hack to install a GitHub project as an Atom package to alleviate manual user intervention. It is now obsolete as of 2.1.x as the core is downloaded to a subfolder of the base package via Composer.
