@@ -9,6 +9,17 @@ Composer is used to install the core (but it is *not* required to be installed, 
 
 There seem to be a few misconceptions about this as well. _You don't actually require Composer to install the core, it is downloaded and installed into a temporary folder automatically by the base package_.
 
+## "The socket connection to the PHP server was unexpectedly closed."
+This is an [ongoing issue](https://github.com/php-integrator/atom-base/issues/259) that hasn't been completely resolved yet.
+
+The base package communicates with the core via sockets. There are various things that can interrupt this communication:
+
+* The core (server) dies due to an error. If this happens, you should see output in the developer tools about what went wrong.
+* The core (server) process is killed. This can only happen if something on your system (perhaps you, yourself) killed it.
+* An application or the operating system decides to close the socket connection. In theory, socket connections shouldn't time out, but there have been reports of "soft" (i.e. without an error code) closes of the socket at random intervals.
+
+If the core or server dies, the base package will attempt to restart it. If the socket connection is no longer open, the base package will also attempt to establish a new socket connection to the server in an attempt to recover.
+
 ## "Updating to latest sha failed"
 Check if you have an Atom package called `php-integrator-core` installed. If you do, uninstall it and _do not install it again_. It was used in base releases 2.0.x to prevent users from having to install the core manually.
 
