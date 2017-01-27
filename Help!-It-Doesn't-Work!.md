@@ -23,7 +23,7 @@ This happens when the socket could not even be set up. This is likely to happen 
 
 Check if there is anything out of the ordinary displayed in the developer tools console of Atom. If you're getting things such as an `ECONNRESET` or an `ETIMEDOUT`, it may be related to firewall or VPN setup, see also [this post](https://github.com/php-integrator/atom-base/issues/259#issuecomment-274293332).
 
-## "Updating to latest sha failed"
+## "Updating to latest sha failed" / "Path must be a string"
 Check if you have an Atom package called `php-integrator-core` installed. If you do, uninstall it and _do not install it again_. It was used in base releases 2.0.x to prevent users from having to install the core manually.
 
 The php-integrator-core package was a hack to install a GitHub project as an Atom package to alleviate manual user intervention. It is now obsolete as of 2.1.x as the core is downloaded to a subfolder of the base package via Composer.
