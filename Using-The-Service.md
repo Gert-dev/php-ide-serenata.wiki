@@ -1,3 +1,5 @@
+**IMPORTANT: [The service is deprecated](https://github.com/php-integrator/atom-base/blob/master/CHANGELOG.md#other-improvements). This information is merely maintained for posteriority and because the service currently still exists.**
+
 You can very easily start using the service by simply consuming the service in your package. The service is a single exposed class, which is located in the [Service.coffee](https://github.com/Gert-dev/php-integrator-base/blob/master/lib/Service.coffee) file, along with docblocks explaining what they do and what they accept as parameters.
 
 As the service allows fetching information about the code base, other packages can do all kinds of interesting things with it that brings Atom closer to an IDE for PHP, yet completely open-source. Here are some idea's of things that could be done with the service (besides what the existing packages already do):
