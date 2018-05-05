@@ -1,3 +1,3 @@
-Welcome to the php-integrator-base wiki!
+Welcome to the wiki!
 
-See the sidebar for a list of articles. [The wiki for the core](https://gitlab.com/php-integrator/core/wikis/home) may also provide useful information.
+See the sidebar for a list of articles. [The Serenata wiki](https://gitlab.com/Serenata/Serenata/wikis/home) may also provide useful information.
