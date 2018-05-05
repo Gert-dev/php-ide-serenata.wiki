@@ -1,1 +1,0 @@
-See also [the core's wiki](https://gitlab.com/php-integrator/core/wikis/home).
