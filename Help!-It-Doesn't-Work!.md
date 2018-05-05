@@ -4,7 +4,7 @@ Something going wrong when installing or running the packages? It could be a bug
 This package downloads a specific version of Serenata in order to do the heavy lifting. This only happens once after the base package is installed and you will be notified it is happening via a popup. Sometimes, however, this may fail.
 
 Composer is used to install the core (but it is *not* required to be installed, see below). Open your developer tools (`Ctrl-Shift-I` on some platforms or in the menu via `View -> Developer -> Toggle Developer Tools`). Output from Composer is logged here. If Composer is complaining about something, you'll see it here. This includes things such as
-  * [Not having the right requirements](https://php-integrator.github.io/#what-do-i-need), such as missing the sqlite or mbstring extension.
+  * [Not having the right requirements](https://serenata.gitlab.io/#what-do-i-need), such as missing the sqlite or mbstring extension.
   * [Composer may have gone over its rate limit.](https://getcomposer.org/doc/articles/troubleshooting.md#api-rate-limit-and-oauth-tokens)
 
 There seem to be a few misconceptions about this as well. _You don't actually require Composer to install the core, it is downloaded and installed into a temporary folder automatically by the base package_.
