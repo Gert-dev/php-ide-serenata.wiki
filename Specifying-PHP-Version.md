@@ -1,1 +1,0 @@
-The `phpVersion` key in your project settings allows you to specify the PHP version your project is written in. This is a floating point number containing the major and minor version, e.g. `5.6`, that may affect some functionality. An example is the refactoring package, which will add scalar type hints if the version is at least `7.0`.
