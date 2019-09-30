@@ -1,3 +1,0 @@
-Via the `fileExtensions` property in your project settings, you can specify a list (array) of file extensions to process. Files that do not match this whitelist will be ignored during indexing.
-
-By default, only `php` is present, as it is the most common PHP extension. If you require more extensions, you can add them here. After that, initiating a reindex should suffice to take up the missing files in the index.
